@@ -1,0 +1,11 @@
+feature_index,telemetry_feature,z_score,shap_weight,ig_weight,faithfulness_share
+F_014,Packet Length Mean,0.895,0.2418,0.2194,28.6%
+F_002,Flow Duration,0.412,0.1842,0.171,21.8%
+F_019,Bwd Packet Length Std,1.104,0.1195,0.1088,14.1%
+F_024,Flow IAT Max,0.763,0.0921,0.0875,10.9%
+F_028,Fwd IAT Total,0.618,0.0744,0.0692,8.8%
+F_004,Total Fwd Packets,-0.184,-0.0412,-0.0389,4.9%
+F_061,Init_Win_bytes_forward,0.34,0.0365,0.0311,4.3%
+F_055,Subflow Fwd Bytes,0.295,0.0289,0.0264,3.4%
+F_072,Active Mean,-0.112,-0.0174,-0.0158,2.1%
+F_078,Idle Max,0.188,0.0102,0.0096,1.1%

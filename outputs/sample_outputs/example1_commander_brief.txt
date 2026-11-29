@@ -1,0 +1,12 @@
+============================================================
+AXEE DECISION BRIEF - ROLE PROFILE: LEVEL 1 (COMMANDER)
+============================================================
+Event Reference : Flow_Node_042 | Source: CICIDS2017
+Classification  : HIGH RISK (Hostile Threat Detected)
+Top 3 Dominant Risk Factors (Abstracted):
+  1. Packet Length Mean        : Elevated Anomaly (High Risk)
+  2. Flow Duration             : Rapid Burst Pattern (High Risk)
+  3. Bwd Packet Length Std     : Irregular Variance (Moderate Risk)
+Effective Utility Score : 0.846 (Threshold >= 0.50 -> ENDORSE)
+Recommended Action      : Execute automated perimeter block.
+============================================================

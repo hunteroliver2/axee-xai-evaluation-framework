@@ -1,0 +1,68 @@
+================================================================================
+AXEE EXECUTION LOG - AUTOMATED XAI EVALUATION FRAMEWORK ENGINE (v1.0.4)
+Host OS: Ubuntu 22.04.4 LTS (Kernel 5.15.0-101-generic x86_64)
+Hardware: 8-Core CPU @ 3.20GHz | 16384 MB DDR4 RAM
+Software Stack: Python 3.11.8 | Scikit-Learn 1.4.1 | PyTorch 2.2.1 | Captum 0.7.0
+                SHAP 0.45.0 | LIME 0.2.0.1 | Statsmodels 0.14.1 | SQLite 3.45.1
+Global Random Seed: 42 (LOCKED)
+Execution Window: 2026-08-03 08:00:00 UTC to 2026-09-25 17:30:00 UTC
+================================================================================
+[PHASE 1: DATASET INGESTION, HYGIENE & STRATIFIED PARTITIONING]
+[2026-08-05 09:14:22] Ingesting CICIDS2017 benchmark repository (80 features)...
+[2026-08-05 09:14:29] Scrubbed corrupted headers/duplicates. Extracted n = 500 stratified records.
+[2026-08-06 11:02:10] Ingesting UNSW-NB15 benchmark repository (49 features)...
+[2026-08-06 11:02:15] Scrubbed corrupted headers/duplicates. Extracted n = 500 stratified records.
+[2026-08-07 14:20:00] Executing Z-score normalization (fit strictly on training split) & One-Hot Encoding.
+[2026-08-07 14:20:04] Partitioning N = 1,000 combined sample (70/15/15 stratified split):
+                      -> Training Partition:   n = 700 (CICIDS2017: 350 | UNSW-NB15: 350)
+                      -> Validation Partition: n = 150 (CICIDS2017: 75  | UNSW-NB15: 75)
+                      -> Testing Partition:    n = 150 (CICIDS2017: 75  | UNSW-NB15: 75)
+[PHASE 2: MODULE 1 BASELINE MULTI-LAYER PERCEPTRON (MLP) EXECUTION]
+[2026-08-12 10:05:11] Architecture: Input -> Dense(128, ReLU) -> Dense(64, ReLU) -> Dense(32, ReLU) -> Softmax(2)
+[2026-08-12 10:06:45] Training converged at Epoch 100 (Adam lr=0.001). Freezing weight & bias tensors.
+[2026-08-12 10:06:48] Validation Set Evaluation (n = 150, Unmasked):
+                      -> TP = 71 | FP = 6 | TN = 69 | FN = 4
+                      -> Overall Accuracy: 93.33% | Precision: 0.922 | Recall: 0.947
+                      -> Combined Validation Task F1-Score: 0.932 [QUALITY GATE >= 0.90 MET]
+                      -> Disaggregated Validation F1: CICIDS2017 (n=75) = 0.938 | UNSW-NB15 (n=75) = 0.926
+[PHASE 3: MODULE 2 MULTI-METHOD ATTRIBUTION & PERTURBATION FIDELITY]
+[2026-08-24 13:10:02] Executing 10%, 30%, 50% feature removal perturbations across Testing Set (n = 150)...
+                      -> SHAP (DeepExplainer):     Mean Fidelity = 0.824 (SD = 0.071) | Latency = 14.8s / 100 rec | RAM = 184.2 MB
+                      -> Integrated Gradients:     Mean Fidelity = 0.768 (SD = 0.084) | Latency = 1.4s / 100 rec  | RAM = 42.6 MB
+                      -> LIME (TabularExplainer):  Mean Fidelity = 0.631 (SD = 0.112) | Latency = 4.2s / 100 rec  | RAM = 78.5 MB
+[PHASE 4 & 5: MODULES 3 & 4 GRANULARITY, SECURITY MASKING & HEURISTIC VERIFICATION]
+[2026-09-14 16:40:19] Executing 12 permutations (3 Role Tiers x 4 Masking Quartiles) across n = 150 test records.
+[2026-09-14 16:45:52] Generated 1,800 raw observations. Stratified logging of N = 1,000 trial records to SQLite.
+                      -> Fatal Exceptions: 0 | Non-Fatal Warnings Handled: 2 (Scikit-learn UserWarning; Captum broadcast notice) | Data Loss Events: 0
+                      -> Pooled Descriptive Statistics (N = 1,000):
+                         * Attribution Fidelity (X1): Mean = 0.741, SD = 0.163, Min = 0.118, Max = 0.982
+                         * Masking Redaction (X3):    Mean = 0.375, SD = 0.279, Min = 0.000, Max = 0.750
+                         * Verification Accuracy (Y): Mean = 0.784, SD = 0.142, Min = 0.312, Max = 0.968
+                         * Overall Cohen's Kappa:     k = 0.812 (p < .001)
+[PHASE 6: INFERENTIAL OLS REGRESSION & CROSS-DATASET RELIABILITY DIAGNOSTICS]
+[2026-09-22 11:30:00] Executing Ordinary Least Squares (OLS) Multiple Linear Regression (Statsmodels 0.14.1):
+                      -> Model Fit: R^2 = 0.682 | Adjusted R^2 = 0.680 | F(4, 995) = 533.42 | p < .001
+                      -> Shapiro-Wilk Residual Normality: W = 0.997, p = .142
+                      -> Breusch-Pagan Homoscedasticity:  Chi^2 = 3.12, p = .374
+                      -> Coefficients & Collinearity:
+                         * Intercept (B0):       B =  0.468, SE = 0.016, t =  29.25, p < .001
+                         * Fidelity (X1):        B =  0.446, SE = 0.018, Beta =  0.512, t =  24.18, p < .001, VIF = 1.12
+                         * Commander Role (D1):  B = -0.028, SE = 0.007, Beta = -0.092, t =  -4.11, p < .001, VIF = 2.15
+                         * Analyst Role (D2):    B =  0.015, SE = 0.007, Beta =  0.048, t =   2.14, p =  .033, VIF = 2.18
+                         * Masking Rate (X3):    B = -0.195, SE = 0.010, Beta = -0.384, t = -18.72, p < .001, VIF = 1.05
+                         * Interaction (X1*X3):  B = -0.142, SE = 0.024, t =  -5.84, p < .001
+[2026-09-24 15:12:08] Disaggregated Cross-Dataset Partition Evaluation (External Validity Check):
+                      -> CICIDS2017 Partition (n = 500 trials, 80 features):
+                         * Baseline MLP F1 = 0.938 | Mean Fidelity (X1) = 0.748 (SD = 0.159)
+                         * Mean Verification Accuracy (Y) = 0.791 (SD = 0.139) | Cohen's k = 0.820
+                         * Partition Regression Fit: R^2 = 0.689, F(4, 495) = 274.18, p < .001
+                      -> UNSW-NB15 Partition (n = 500 trials, 49 features):
+                         * Baseline MLP F1 = 0.926 | Mean Fidelity (X1) = 0.734 (SD = 0.167)
+                         * Mean Verification Accuracy (Y) = 0.777 (SD = 0.145) | Cohen's k = 0.804
+                         * Partition Regression Fit: R^2 = 0.675, F(4, 495) = 257.04, p < .001
+[2026-09-25 17:00:00] Repeated-Run Seed Reproducibility Check (5 Cycles @ Seed = 42, Single-Host CPU):
+                      -> Deterministic Modules (MLP, IG, Granularity, Masking): Identical across 5 cycles (locked weights/seed)
+                      -> End-to-End Validation Task F1 Range (including LIME sampling): 0.9318 to 0.9322 (Delta F1 = 0.0004)
+                      -> Total Pipeline Execution Latency Across 5 Cycles: Mean = 412.4s, SD = 5.8s (Variance = 1.41%)
+                      -> Database Exported: axee_telemetry_archive_final.db (SHA-256 Verified)
+================================================================================

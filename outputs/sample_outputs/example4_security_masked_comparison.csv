@@ -1,0 +1,9 @@
+telemetry_feature,unmasked_M000,balanced_masking_M050,compartmentation_rule
+Packet Length Mean,z=+0.895 (phi=+0.2418),[REDACTED: 0.000] (phi=0.0000),Top-priority restricted telemetry field
+Flow Duration,z=+0.412 (phi=+0.1842),[REDACTED: 0.000] (phi=0.0000),Top-priority restricted telemetry field
+Bwd Packet Length Std,z=+1.104 (phi=+0.1195),[REDACTED: 0.000] (phi=0.0000),Restricted sensor timing derivative
+Flow IAT Max,z=+0.763 (phi=+0.0921),[REDACTED: 0.000] (phi=0.0000),Restricted inter-arrival signature
+Fwd IAT Total,z=+0.618 (phi=+0.0744),[REDACTED: 0.000] (phi=0.0000),Restricted inter-arrival signature
+Total Fwd Packets,z=-0.184 (phi=-0.0412),z=-0.184 (phi=-0.0412),Unmasked (Cleared for Analyst Tier)
+Init_Win_bytes_forward,z=+0.340 (phi=+0.0365),z=+0.340 (phi=+0.0365),Unmasked (Cleared for Analyst Tier)
+Subflow Fwd Bytes,z=+0.295 (phi=+0.0289),z=+0.295 (phi=+0.0289),Unmasked (Cleared for Analyst Tier)

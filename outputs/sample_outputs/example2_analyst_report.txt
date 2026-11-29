@@ -1,0 +1,20 @@
+============================================================
+AXEE ANALYTICAL REPORT - ROLE PROFILE: LEVEL 2 (ANALYST)
+============================================================
+Event Reference : Flow_Node_042 | Model Confidence: 0.942 (95% CI [0.918, 0.966])
+Attribution Method: SHAP (DeepExplainer) | Local Faithfulness: 0.846
+Top 10 Ranked Features (Directional Class Contributions):
+  Rank | Feature Name              | Direction | Relative Impact
+  -----+---------------------------+-----------+----------------
+   01  | Packet Length Mean        |     +     | Strong Hostile
+   02  | Flow Duration             |     +     | Strong Hostile
+   03  | Bwd Packet Length Std     |     +     | Moderate Hostile
+   04  | Flow IAT Max              |     +     | Moderate Hostile
+   05  | Fwd IAT Total             |     +     | Moderate Hostile
+   06  | Total Fwd Packets         |     -     | Slight Benign
+   07  | Init_Win_bytes_forward    |     +     | Slight Hostile
+   08  | Subflow Fwd Bytes         |     +     | Slight Hostile
+   09  | Active Mean               |     -     | Slight Benign
+   10  | Idle Max                  |     +     | Slight Hostile
+Effective Utility Score : 0.846 (Threshold >= 0.70 -> ENDORSE)
+============================================================
